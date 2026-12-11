@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import br.com.palm.petschedule_api.dto.LoginDTO;
+import br.com.palm.petschedule_api.dto.LoginRespostaDTO;
 import br.com.palm.petschedule_api.dto.TutorAtualizaDTO;
 import br.com.palm.petschedule_api.dto.TutorCadastroDTO;
 import br.com.palm.petschedule_api.dto.TutorRespostaDTO;
@@ -30,9 +31,9 @@ public class TutorController {
     private TutorService tutorService;
 
 	@PostMapping("/login")
-    public ResponseEntity<TutorRespostaDTO> login(@Valid @RequestBody LoginDTO dto) {
-		TutorRespostaDTO tutorAutenticado = tutorService.autenticar(dto);
-        return ResponseEntity.ok(tutorAutenticado);
+    public ResponseEntity<LoginRespostaDTO> login(@Valid @RequestBody LoginDTO dto) {
+		LoginRespostaDTO login = tutorService.autenticar(dto);
+		return ResponseEntity.ok(login);
     }
 	
     @PostMapping
